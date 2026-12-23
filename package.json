@@ -1,6 +1,6 @@
 {
   "name": "qr-form",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Fill any Web form through a static MeCard-style QR code",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
