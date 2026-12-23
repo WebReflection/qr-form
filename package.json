@@ -1,0 +1,53 @@
+{
+  "name": "qr-form",
+  "version": "0.0.0",
+  "description": "Fill any Web form through a static MeCard-style QR code",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./main": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "default": "./dist/worker.js"
+    },
+    "./css": "./dist/css.css",
+    "./wasm": "./dist/wasm.wasm"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit --allowJs --checkJs --strict --target es2022 --lib esnext,dom,dom.iterable --module nodenext --moduleResolution nodenext index.js format.js dist/index.d.ts dist/worker.d.ts",
+    "test": "npm run check && node --test test/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "qr",
+    "qrcode",
+    "form",
+    "autofill",
+    "mecard",
+    "iban"
+  ],
+  "author": "Andrea Giammarchi",
+  "license": "MIT",
+  "dependencies": {
+    "@webreflection/barcode": "^0.3.6",
+    "@webreflection/utils": "^0.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

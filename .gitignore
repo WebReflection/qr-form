@@ -1,0 +1,13 @@
+# --- Node / web build output ---
+*.tgz
+node_modules/
+
+# --- macOS / editor noise ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# --- internal dev notes/session log: local only, never public ---
+notes/
